@@ -1,16 +1,16 @@
-var findKthPositive = function(arr, k) {
-    let current = 1;
-    let i = 0;
+var getMissingNumber = function(numbers, target) {
+    let value = 1;
+    let index = 0;
 
-    while (k > 0) {
-        if (i < arr.length && arr[i] === current) {
-            i++;
+    while (target > 0) {
+        if (index < numbers.length && numbers[index] === value) {
+            index++;
         } else {
-            k--;
-            if (k === 0) {
-                return current;
+            target--;
+            if (target === 0) {
+                return value;
             }
         }
-        current++;
+        value++;
     }
 };

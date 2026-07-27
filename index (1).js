@@ -1,27 +1,38 @@
 /* (1)
-function logFileInfo() {
+function printLocation() {
     console.log({
         File: __filename,
         Dir: __dirname
     });
-}
-logFileInfo();
- */
+} 
+
+printLocation();
+*/
 /* (2)
-const path = require("path");
-function getFileName(filePath) {
-    return path.basename(filePath);
+const fileTools = require("path");
+
+function extractName(fullPath) {
+    return fileTools.basename(fullPath);
 }
-console.log(getFileName("/user/files/report.pdf")); */
+
+console.log(extractName("/user/files/report.pdf"));
+*/
 /* (3)
-const path = require("path");
-function newPath(obj) {
-  return path.format(obj);
+const pathTool = require("path");
+
+function buildPath(pathInfo) {
+    return pathTool.format(pathInfo);
 }
-const file = {
-  dir: "/folder", name: "app", ext: ".js"
+
+const fileInfo = {
+    dir: "/folder",
+    name: "app",
+    ext: ".js"
 };
-console.log(newPath(file)); */
+
+console.log(buildPath(fileInfo));
+*/
+
 /* (4)
 const path = require("path");
 function ext(file) {
@@ -30,159 +41,202 @@ function ext(file) {
 console.log(ext("/docs/readme.md"));
  */
 /* (5)
-const path = require("path");
-function info(file) {
-  let x = path.parse(file);
-  return {
-    Name: x.name , Ext: x.ext
-  };
+const pathUtil = require("path");
+
+function getFileDetails(filePath) {
+    let parsedFile = pathUtil.parse(filePath);
+
+    return {
+        Name: parsedFile.name,
+        Ext: parsedFile.ext
+    };
 }
-console.log(info("/home/app/main.js")); */
+
+const sampleFile = "/home/app/main.js";
+
+console.log(getFileDetails(sampleFile));
+*/
 /* (6)
-const path = require("path");
+const pathUtil = require("path");
 
-function check(file) {
-    return path.isAbsolute(file);
+function isFileAbsolute(filePath) {
+    return pathUtil.isAbsolute(filePath);
 }
-console.log(check("/home/user/file.txt")); */
+
+console.log(isFileAbsolute("/home/user/file.txt"));
+*/
 /* (7)
-const path = require("path");
-function join(a, b, c) {
-  return path.join(a, b, c);
-}
-console.log(join("src", "components", "App.js"));  */
-/* (8)
-const path = require("path");
-function full(file) {
-  return path.resolve(file);
-}
-console.log(full("./index.js")); */
-/* (9)
-const path = require("path");
-function join(a, b) {
-  return path.join(a, b);
-}
-console.log(join("/folder1", "folder2/file.txt")); */
-/* (10)
-const fs = require("fs");
-function del(file) {
-  fs.unlink(file, (err) => {
-    if (err) {
-      console.log(err);
-      return;
-    }
-    console.log("The file.txt is deleted.");
-  });
-}
-del("./file.txt"); */
-/* (11)
-const fs = require("fs");
+const pathUtil = require("path");
 
-function createFold() {
-    fs.mkdirSync("myFolder");
+function mergePath(folder, subFolder, fileName) {
+    return pathUtil.join(folder, subFolder, fileName);
+}
+
+console.log(mergePath("src", "components", "App.js"));
+*/
+/* (8)
+const pathUtil = require("path");
+
+function getFullPath(relativePath) {
+    return pathUtil.resolve(relativePath);
+}
+
+console.log(getFullPath("./index.js"));
+*/
+/* (9)
+const pathUtil = require("path");
+
+function combinePath(firstFolder, secondFolder) {
+    return pathUtil.join(firstFolder, secondFolder);
+}
+
+console.log(combinePath("/folder1", "folder2/file.txt"));
+*/
+/* (10)
+const fileSystem = require("fs");
+
+function removeFile(filePath) {
+    fileSystem.unlink(filePath, (error) => {
+        if (error) {
+            console.log(error);
+            return;
+        }
+
+        console.log("The file.txt is deleted.");
+    });
+}
+
+removeFile("./file.txt");
+*/
+/* (11)
+const fileSystem = require("fs");
+
+function makeFolder() {
+    fileSystem.mkdirSync("myFolder");
     console.log("Success");
 }
-createFold(); */
+
+makeFolder();
+*/
 /* (12)
-const EventEmitter = require("events");
-const event = new EventEmitter();
+const Events = require("events");
+const emitter = new Events();
 
-event.on("start", () => {
-  console.log("Welcome event triggered!");
+emitter.on("start", () => {
+    console.log("Welcome event triggered!");
 });
-event.emit("start"); */
+
+emitter.emit("start");
+*/
 /* (13)
-const EventEmitter = require("events");
-const event = new EventEmitter();
+const Events = require("events");
+const emitter = new Events();
 
-event.on("login", (name) => {
-  console.log(`User logged in: ${name}`);
+emitter.on("login", (userName) => {
+    console.log(`User logged in: ${userName}`);
 });
-event.emit("login", "Ahmed"); */
+
+emitter.emit("login", "Ahmed");
+*/
 /* (14)
-const fs = require("fs");
+const fileSystem = require("fs");
 
-function read(file) {
-  const data = fs.readFileSync(file, "utf8");
-  console.log("The file content =>", data);
+function displayFile(filePath) {
+    const content = fileSystem.readFileSync(filePath, "utf8");
+    console.log("The file content =>", content);
 }
 
-read("./notes.txt"); */
+displayFile("./notes.txt");
+*/
 /* (15)
-const fs = require("fs");
+const fileSystem = require("fs");
 
-function save(file, text) {
-  fs.writeFile(file, text, (err) => {
-    if (err) {
-      console.log("Error");
-      return;
-    }
+function writeToFile(filePath, content) {
+    fileSystem.writeFile(filePath, content, (error) => {
+        if (error) {
+            console.log("Error");
+            return;
+        }
 
-    console.log("Done");
-  });
+        console.log("Done");
+    });
 }
-save("./async.txt", "Async save"); */
+
+writeToFile("./async.txt", "Async save");
+*/
 /* (16)
-const fs = require("fs");
+const fileSystem = require("fs");
 
-function check(path) {
-  return fs.existsSync(path);
+function fileExists(filePath) {
+    return fileSystem.existsSync(filePath);
 }
-console.log(check("./notes.txt")); */
+
+console.log(fileExists("./notes.txt"));
+*/
 /* (17)
-const os = require("os");
+const systemInfo = require("os");
 
-function info() {
-  return {
-    Platform: os.platform(),
-    Arch: os.arch()
-  };
+function getSystemDetails() {
+    return {
+        Platform: systemInfo.platform(),
+        Arch: systemInfo.arch()
+    };
 }
 
-console.log(info()); */
+console.log(getSystemDetails());
+*/
 /* (18)
-const fs = require("fs");
+const fileSystem = require("fs");
 
-function read(file) {
-  const stream = fs.createReadStream(file, {
-    encoding: "utf8",
-    highWaterMark: 5
-  });
-  stream.on("data", (chunk) => {
-    console.log("Chunk:", chunk);
-  });
+function streamFile(filePath) {
+    const reader = fileSystem.createReadStream(filePath, {
+        encoding: "utf8",
+        highWaterMark: 5
+    });
+
+    reader.on("data", (part) => {
+        console.log("Chunk:", part);
+    });
 }
-read("./bdata.txt"); */
+
+streamFile("./bdata.txt");
+*/
 /* (19)
-const fs = require("fs");
+const fileSystem = require("fs");
 
-function copy(source, dest) {
-  const read = fs.createReadStream(source);
-  const write = fs.createWriteStream(dest);
+function duplicateFile(sourcePath, destinationPath) {
+    const inputStream = fileSystem.createReadStream(sourcePath);
+    const outputStream = fileSystem.createWriteStream(destinationPath);
 
-  read.pipe(write);
+    inputStream.pipe(outputStream);
 
-  write.on("finish", () => {
-    console.log("File copied using streams");
-  });
+    outputStream.on("finish", () => {
+        console.log("File copied using streams");
+    });
 }
-copy("./source.txt", "./dest.txt"); */
+
+duplicateFile("./source.txt", "./dest.txt");
+*/
+
 /* (20)
-const fs = require("fs");
-const zlib = require("zlib");
+const fileSystem = require("fs");
+const compression = require("zlib");
 const { pipeline } = require("stream");
 
-function zip() {
-  const read = fs.createReadStream("./data.txt");
-  const gzip = zlib.createGzip();
-  const write = fs.createWriteStream("./data.txt.gz");
+function compressFile() {
+    const inputStream = fileSystem.createReadStream("./data.txt");
+    const gzipStream = compression.createGzip();
+    const outputStream = fileSystem.createWriteStream("./data.txt.gz");
 
-  pipeline(read, gzip, write, (err) => {
-    if (err) {
-      console.log("Error");
-      return;
-    }
-    console.log("File compressed successfully");
-  });
+    pipeline(inputStream, gzipStream, outputStream, (error) => {
+        if (error) {
+            console.log("Error");
+            return;
+        }
+
+        console.log("File compressed successfully");
+    });
 }
-zip(); */
+
+compressFile();
+*/
